@@ -154,7 +154,7 @@ const CONFIG={
    المنتجات دي أمثلة للتصميم فقط، استبدلها بمنتجات حقيقية بعد الاتفاق مع الموردين. */
 const CATS=[
  {k:"cat",n:"أكل قطط",e:"cat"},{k:"dog",n:"أكل كلاب",e:"dog"},{k:"litter",n:"رمل",e:"litter"},
- {k:"acc",n:"إكسسوارات",e:"paw"},{k:"farm",n:"مزارع",e:"wheat"},{k:"vet",n:"أدوات بيطرية",e:"syringe"}
+ {k:"acc",n:"إكسسوارات",e:"paw"},{k:"farm",n:"مزارع",e:"wheat"},{k:"vet",n:"أدوات بيطرية",e:"syringe"},{k:"med",n:"الأدوية",e:"pill"}
 ];
 const PRODUCTS=[
  {id:1,cat:"cat",name:"دراي فود قطط (مثال)",size:"1 كجم",price:null,img:"",desc:"طعام جاف للقطط. استبدل بالاسم والتفاصيل الحقيقية من المورد."},
@@ -166,6 +166,7 @@ const PRODUCTS=[
 ];
 /* ======================================== */
 const IC={
+pill:'<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.5 8l5 8"/>',
 truck:'<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
 cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
 chat:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/>',
@@ -210,7 +211,7 @@ function home(){
  $("#cats").innerHTML=CATS.map(c=>'<button class="cat'+(filter===c.k?' on':'')+'" data-cat="'+c.k+'"><i>'+ic(c.e)+'</i>'+c.n+'</button>').join("");
  drawGrid();
 }
-function drawGrid(){const l=list();const g=$("#grid");if(g)g.innerHTML=l.length?l.map(card).join(""):'<div class="empty">مفيش منتجات مطابقة. كلمنا واتساب ونوفرها لك.</div>';}
+function drawGrid(){const l=list();const g=$("#grid");if(g)g.innerHTML=filter==="med"?'<div class="empty">قسم الأدوية قريبًا. هيتوفر بعد التعاقد مع شركات مرخصة.</div>':l.length?l.map(card).join(""):'<div class="empty">مفيش منتجات مطابقة. كلمنا واتساب ونوفرها لك.</div>';}
 function product(id){
  const p=PRODUCTS.find(x=>x.id===id);if(!p){location.hash="#/";return}
  $("#app").innerHTML='<div class="wrap"><a class="back" href="#/">→ رجوع للمتجر</a><div class="pp">'+ph(p)+'<div><small style="color:var(--m)">'+cat(p.cat).n+'</small><h1>'+esc(p.name)+'</h1>'+(p.size?'<div style="color:var(--m)">'+esc(p.size)+'</div>':'')+'<div class="pr q" style="margin:8px 0">'+(isDemo(p)?'قريبًا':money(p.price))+'</div><p>'+(isDemo(p)?'هيتوفر قريبًا.':esc(p.desc))+'</p>'+(isDemo(p)?'':'<div class="qty"><button data-q="-1">−</button><b id="qn">1</b><button data-q="1">+</button></div>')+(isDemo(p)?'<button class="btn g full" id="pa" disabled style="background:#b9c2bd">قريبًا</button><a class="btn o full" style="margin-top:8px" target="_blank" rel="noopener" href="'+wa("السلام عليكم، عايز أستفسر عن منتجات "+CONFIG.name)+'">كلمنا على واتساب</a>':'<button class="btn g full" id="pa">أضف للسلة</button><a class="btn o full" style="margin-top:8px" target="_blank" rel="noopener" href="'+wa("السلام عليكم، عايز أستفسر عن: "+p.name)+'">اسأل عن المنتج واتساب</a>')+'<div class="note">الدفع عند الاستلام · '+CONFIG.shipping+'</div></div></div></div>';

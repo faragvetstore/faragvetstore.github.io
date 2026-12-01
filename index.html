@@ -154,7 +154,7 @@ const CONFIG={
    المنتجات دي أمثلة للتصميم فقط، استبدلها بمنتجات حقيقية بعد الاتفاق مع الموردين. */
 const CATS=[
  {k:"cat",n:"أكل قطط",e:"cat"},{k:"dog",n:"أكل كلاب",e:"dog"},{k:"litter",n:"رمل",e:"litter"},
- {k:"acc",n:"إكسسوارات",e:"paw"},{k:"farm",n:"مزارع",e:"wheat"},{k:"vet",n:"أدوات بيطرية",e:"syringe"},{k:"med",n:"الأدوية",e:"pill"}
+ {k:"acc",n:"إكسسوارات",e:"paw"},{k:"farm",n:"مزارع",e:"wheat"},{k:"vet",n:"أدوات بيطرية",e:"syringe"},{k:"bird",n:"طيور",e:"bird"},{k:"rabbit",n:"أرانب",e:"rabbit"},{k:"fish",n:"أسماك وأحواض",e:"fish"},{k:"horse",n:"خيول",e:"horse"},{k:"cattle",n:"ماشية",e:"cow"},{k:"poultry",n:"دواجن وعلف",e:"egg"},{k:"med",n:"الأدوية",e:"pill"}
 ];
 const PRODUCTS=[
  {id:1,cat:"cat",name:"دراي فود قطط (مثال)",size:"1 كجم",price:null,img:"",desc:"طعام جاف للقطط. استبدل بالاسم والتفاصيل الحقيقية من المورد."},
@@ -162,10 +162,32 @@ const PRODUCTS=[
  {id:3,cat:"litter",name:"رمل قطط متكتل (مثال)",size:"10 كجم",price:null,img:"",desc:"رمل متكتل للتحكم في الروائح."},
  {id:4,cat:"acc",name:"طوق وسلسلة (مثال)",size:"مقاس وسط",price:null,img:"",desc:"طقم تمشية للكلاب."},
  {id:5,cat:"farm",name:"مستلزمات تغذية مزارع (مثال)",size:"",price:null,img:"",desc:"أدوات تغذية وسقاية."},
- {id:6,cat:"vet",name:"سرنجات وقفازات (مثال)",size:"علبة",price:null,img:"",desc:"مستهلكات طبية بسيطة للعيادات."}
+ {id:6,cat:"vet",name:"سرنجات وقفازات (مثال)",size:"علبة",price:null,img:"",desc:"مستهلكات طبية بسيطة للعيادات."},
+ {id:7,cat:"bird",name:"علف طيور زينة (مثال)",size:"1 كجم",price:null,img:"",desc:"علف حبوب مختلط للطيور."},
+ {id:8,cat:"bird",name:"قفص طيور (مثال)",size:"وسط",price:null,img:"",desc:"قفص للطيور الصغيرة."},
+ {id:9,cat:"rabbit",name:"علف أرانب (مثال)",size:"2 كجم",price:null,img:"",desc:"علف مكعبات للأرانب."},
+ {id:10,cat:"rabbit",name:"زجاجة مياه للأرانب (مثال)",size:"350 مل",price:null,img:"",desc:"زجاجة مياه معلقة."},
+ {id:11,cat:"fish",name:"أكل أسماك زينة (مثال)",size:"100 جم",price:null,img:"",desc:"أكل رقائق لأسماك الزينة."},
+ {id:12,cat:"fish",name:"فلتر حوض (مثال)",size:"صغير",price:null,img:"",desc:"فلتر مياه للأحواض الصغيرة."},
+ {id:13,cat:"horse",name:"علف خيول (مثال)",size:"20 كجم",price:null,img:"",desc:"علف حبوب مخصص للخيول."},
+ {id:14,cat:"horse",name:"فرشة وأدوات عناية للخيول (مثال)",size:"طقم",price:null,img:"",desc:"أدوات تنظيف وعناية يومية."},
+ {id:15,cat:"cattle",name:"علف ماشية (مثال)",size:"25 كجم",price:null,img:"",desc:"علف مركز للماشية."},
+ {id:16,cat:"cattle",name:"حوض شرب للماشية (مثال)",size:"كبير",price:null,img:"",desc:"حوض مياه للمزارع."},
+ {id:17,cat:"poultry",name:"علف دواجن (مثال)",size:"25 كجم",price:null,img:"",desc:"علف للدجاج والبط."},
+ {id:18,cat:"poultry",name:"مساقي ومعالف دواجن (مثال)",size:"طقم",price:null,img:"",desc:"مساقي ومعالف للعنابر."},
+ {id:19,cat:"cat",name:"لعبة قطط (مثال)",size:"طقم",price:null,img:"",desc:"لعبة تسلية للقطط."},
+ {id:20,cat:"dog",name:"عظمة مضغ للكلاب (مثال)",size:"متوسط",price:null,img:"",desc:"عظمة للتسلية."},
+ {id:21,cat:"acc",name:"سرير حيوانات أليفة (مثال)",size:"وسط",price:null,img:"",desc:"سرير مريح للقطط والكلاب."},
+ {id:22,cat:"farm",name:"جاروف ومعدات حظائر (مثال)",size:"قطعة",price:null,img:"",desc:"أدوات تنظيف الحظائر."}
 ];
 /* ======================================== */
 const IC={
+bird:'<path d="M4 16c0-4 3-8 7-8 2 0 3 1 4 2l5-1-3 3c0 4-3 7-7 7-3 0-6-1-6-3z"/><circle cx="15" cy="9" r=".6"/>',
+rabbit:'<path d="M9 3c-1.5 3-1 6 1 8M15 3c1.5 3 1 6-1 8"/><circle cx="12" cy="15.5" r="5"/><circle cx="10" cy="15" r=".6"/><circle cx="14" cy="15" r=".6"/>',
+fish:'<path d="M3 12c3-5 9-5 13 0-4 5-10 5-13 0zM16 12l5-4v8z"/><circle cx="8" cy="11" r=".6"/>',
+horse:'<path d="M8 21V11l3-6 3 2 4 3v3l-4 1v7"/><circle cx="14" cy="9" r=".6"/>',
+cow:'<path d="M5 6l2.5 3M19 6l-2.5 3"/><rect x="6" y="8" width="12" height="11" rx="5"/><circle cx="10" cy="15" r=".7"/><circle cx="14" cy="15" r=".7"/>',
+egg:'<path d="M12 3c4 0 7 6 7 11a7 7 0 0 1-14 0c0-5 3-11 7-11z"/>',
 pill:'<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.5 8l5 8"/>',
 truck:'<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
 cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',

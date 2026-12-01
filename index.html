@@ -102,6 +102,12 @@ footer a{color:#fff;font-weight:700}
 .ph{color:var(--g2)}.ph .ic{width:.9em;height:.9em}
 .cat i,.tb i{color:var(--g2)}.cat.on i{color:var(--gold)}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAAIVBMVEUPTDorWTs9YTtRajuJhD2vlj7Cnz7QpT5/gDzytT9teDyMdC8jAAAClElEQVR42u3b23KrMAxAURxsKPn/D24TmqYcQL7ElZQ5ez27MxJItiB0GAAAAAAAAAAAAAAAAAAAAAAAAAAAKBLC5UsIr66xCX6MaZrvphTHcLzmI7vGyBjnZWOOY8saq/DTP6Hdw0tj7RojIR6Etl7hULDmYh3/eBLaPbzvCzxO+TVWrkL8y/JIQFozXy3jj1JoS3osS+Ky6DX+Z2Sl67Rdlz4JLEZVNM69ErDp5DAtvRJYJotjORtVRQIWbSAWUIo3P4UxxvgRo7QXGRRRqo9Gyln9FlyEYE6vprBtzdozhVDW6fyvhNumfQvaQmlL+y80lrOQgHIbS4dwWwkpH8fizn56LcWxVLcJxPmyZRtVboLcGLE/yKJ8kC3K40TIzXHbosiPErf7RgL/VQLZUbo+Ad2ROpWEVJeA7lFclEDhQ71JAkXXtOi1yv5+qcg9z6/WEy377LzSHSXKLur9RCuqn0UYQP5E2T5aQ3UXHQr7soby80BhE1TQfrl16VxD6s/EvWtIu4K615D+69GycaiUxbvFrrfA4v10z6NA+xDofgtsfiDo1wUmb9d73gKz3/k6nQX6Z8BDn+NY/xB+6lJEjn8oLmL4M/HQYyey2oEeCp8XzxvA/IOVF9vAtAFWL7WBbQO8noGL+IfQfJ4lJ9/NtWbgJf7WDPzE35aBp/hbMvAVf30G3uKvzcBf/HUZeIx/qDjRos/4i+ciB/PPaQYFs6ntl645+enafn7OZJBpZRcfrIvkzcjp9rMlbEZut5+ts1b23b6/Hf/DwOS+/J+OGuEtyv9p1wg+nh4rbE8E77v/kcuvMkrm/+vTIvyU0Zvsnnvrfvo+u+febbDwPzxIQnzb8gEAAAAAAAAAAAAAAAc+AQr/lEk5sJykAAAAAElFTkSuQmCC">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Farag Vet">
+<style>#instBtn{position:fixed;right:14px;bottom:76px;z-index:60;background:#0f4c3a;color:#fff;border:0;border-radius:999px;padding:10px 16px;font:700 14px inherit;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none}#instBtn.on{display:block}</style>
 </head>
 <body>
 <div class="top"><i data-ic="truck"></i> توصيل لكل المحافظات &nbsp;|&nbsp; <i data-ic="cash"></i> الدفع عند الاستلام</div>
@@ -249,6 +255,14 @@ window.addEventListener("hashchange",route);
 $("#fa").textContent=CONFIG.area;$("#fw").textContent=CONFIG.whatsapp.replace(/^20/,"0");$("#fw").href=wa("السلام عليكم");$("#fab").href=wa("السلام عليكم، عايز أستفسر عن منتجات "+CONFIG.name);
 document.title=CONFIG.name+" | مستلزمات الحيوانات الأليفة والمزارع";
 hydrate();route();upd();
+</script>
+<button id="instBtn" type="button">ثبّت التطبيق</button>
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let dp=null;const ib=document.getElementById('instBtn');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.classList.add('on')});
+ib.onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;ib.classList.remove('on')};
+addEventListener('appinstalled',()=>ib.classList.remove('on'));
 </script>
 </body>
 </html>
